@@ -1,47 +1,43 @@
 # Liang 量
 
-Mac 菜单栏 AI 用量看板：各 AI CLI 的 token 用量、套餐额度、Coding Plan、VPS 流量、本机性能。
+**English** · [简体中文](README.zh-CN.md)
 
-> 这是个人项目「量」的公开快照（历史已重置为单个初始提交），用于展示代码；仅支持 macOS 15+。
+Liang tracks AI usage from your Mac’s menu bar. While you’re coding with Claude Code, Codex or another tool, the rings at the edge of your screen show how much quota you have left. Open the dashboard to see which models and projects you used most.
 
-- 上游来源：数据层 fork 自 [tddworks/ClaudeBar](https://github.com/tddworks/ClaudeBar)（Apache-2.0），见 `UPSTREAM.md`、`NOTICE`、`LICENSE`
-- 版本记录：`CHANGELOG.md`；agent 规则：`AGENTS.md`
-- 安装：`docs/安装说明.md`（给人）、`docs/agent安装说明.md`（给 agent）；本机用 `scripts/install.sh`
-- 界面库接口：`docs/LiangUI.md`；共享数据模型：`docs/LiangCore.md`；数据清单：`docs/data-inventory.md`
+<p align="center"><img src="docs/screenshots/quota-rings.png" alt="Floating bar showing the remaining quota or daily usage for each tool" width="720"></p>
 
-## Screenshots
+## How much quota is left?
 
-> Product UI mockups from in-repo synthetic preview data — not a live Mac capture.
+Click a ring to see when each limit resets. In this example, Codex has 91% of its five-hour allowance and 64% of its weekly allowance left. Each bar in the chart represents an hour, so you can spot the busiest part of your day.
 
-<p align="center">
-  <img src="docs/screenshots/capsule-light.png" alt="Liang floating capsule with LLM quota rings" width="820"/>
-</p>
+<p align="center"><img src="docs/screenshots/codex-detail.png" alt="Codex’s five-hour and weekly allowances above a chart of today’s usage by hour" width="350"></p>
 
-<p align="center"><sub>Floating capsule: personal LLM sources and remaining quota (synthetic).</sub></p>
+## Where did my usage go?
 
-<p align="center">
-  <img src="docs/screenshots/card-claude-light.png" alt="Liang Claude detail card" width="340"/>
-</p>
+The dashboard brings your tools together. Each square is one day, and darker squares mean heavier usage. Rank usage by model, project or tool to see what accounted for the most. Costs marked as estimates use the model’s listed price.
 
-<p align="center"><sub>Source detail card (Claude) — bars and today’s usage chart use preview fixtures.</sub></p>
+![Usage totals, daily heatmaps and a ranking of models in the dashboard](docs/screenshots/usage-dashboard.png)
 
-## 公开版说明
+These screenshots show the Mac app with sample data.
 
-- 所有 key 只存 macOS 钥匙串（服务名 `Liang Coding Plan`），仓库里没有任何凭据。
-- `Modules/Providers/Resources/Providers/grok.json`、`grok-team.json` 里的团队 / 用户 ID 是占位符
-  （`YOUR_CURSOR_TEAM_ID`、`YOUR_SYNCED_USER_ID`、`YOUR_XAI_TEAM_ID`），自用时换成自己的值。
-- `scripts/import-coding-plan-keys.sh` 需要显式传入 key 清单文件路径。
-- 与原私有仓库相比，去掉了一个只在内网可用的额度来源及其文档。
+## Which tools does it track?
 
-## 硬规则
+Liang reads local usage records for Claude Code, Codex, Grok, Kimi Code, Antigravity and OpenCode. The quotas you can see depend on your plan. You can also track a coding plan or VPS bandwidth, and check your Mac’s CPU and memory usage from the menu bar.
 
-Claude 的用量、额度、账号状态只读本地文件，**任何代码都不许请求 Claude/Anthropic 网络接口**，
-也不许后台跑 `claude /usage` 让 CLI 代查。
+For Claude, Liang reads usage and quota information only from local files. For other plans, it can query the provider you configure. Keys for those requests are stored in macOS Keychain. [Data sources (Chinese)](docs/data-inventory.md)
 
-## 构建
+## Install on Mac
 
-需要 Command Line Tools for Xcode 26（macOS 26 SDK + Swift 6.2）。
+Liang runs on Intel and Apple silicon Macs with macOS 15 or later. To build from source, you’ll need the Xcode 26 Command Line Tools, the macOS 26 SDK and Swift 6.2. Run this command from the repository directory.
 
-```bash
-swift build
+```sh
+./scripts/install.sh
 ```
+
+The script installs Liang in Applications and opens it. If you already have the ZIP package, unzip it and drag `Liang.app` into Applications. [Setup guide (Chinese)](docs/安装说明.md) · [Setup for AI assistants (Chinese)](docs/agent安装说明.md)
+
+## About Liang
+
+This is the public source edition of Liang. If you use a Grok team plan, replace the team and user IDs in its configuration with your own. The data layer is based on ClaudeBar and is licensed under Apache 2.0. [Upstream](UPSTREAM.md) · [Notices](NOTICE) · [License](LICENSE)
+
+[Changelog](CHANGELOG.md) · [UI components](docs/LiangUI.md) · [Shared data model](docs/LiangCore.md) · [Development guidelines](AGENTS.md)
