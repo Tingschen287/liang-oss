@@ -9,6 +9,22 @@ Mac 菜单栏 AI 用量看板：各 AI CLI 的 token 用量、套餐额度、Cod
 - 安装：`docs/安装说明.md`（给人）、`docs/agent安装说明.md`（给 agent）；本机用 `scripts/install.sh`
 - 界面库接口：`docs/LiangUI.md`；共享数据模型：`docs/LiangCore.md`；数据清单：`docs/data-inventory.md`
 
+## Screenshots
+
+> Product UI mockups from in-repo synthetic preview data — not a live Mac capture.
+
+<p align="center">
+  <img src="docs/screenshots/capsule-light.png" alt="Liang floating capsule with LLM quota rings" width="820"/>
+</p>
+
+<p align="center"><sub>Floating capsule: personal LLM sources and remaining quota (synthetic).</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/card-claude-light.png" alt="Liang Claude detail card" width="340"/>
+</p>
+
+<p align="center"><sub>Source detail card (Claude) — bars and today’s usage chart use preview fixtures.</sub></p>
+
 ## 公开版说明
 
 - 所有 key 只存 macOS 钥匙串（服务名 `Liang Coding Plan`），仓库里没有任何凭据。
