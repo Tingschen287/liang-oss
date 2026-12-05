@@ -1,0 +1,102 @@
+{
+  "profile": {
+    "id": "grok",
+    "name": "Grok",
+    "links": {
+      "dashboard": "https://grok.com/?_s=usage",
+      "status": "https://status.x.ai"
+    },
+    "look": {
+      "symbol": "line.diagonal",
+      "icon": "GrokIcon",
+      "color": {
+        "light": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "dark": [
+          0.92,
+          0.92,
+          0.92
+        ]
+      },
+      "gradientEnd": {
+        "light": [
+          0.4,
+          0.4,
+          0.4
+        ],
+        "dark": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    }
+  },
+  "enabledByDefault": true,
+  "order": 200,
+  "settings": [],
+  "defaultDataSource": "dashboard",
+  "dataSources": [
+    {
+      "kind": "dashboard",
+      "label": "Grok Dashboard",
+      "summary": "Your seat's weekly included usage on the team, from the Grok Dashboard (cursor.com) session kept in the Keychain",
+      "credential": {
+        "keychain": {
+          "service": "Liang Coding Plan",
+          "account": "grok-cursor-session",
+          "token": "$"
+        },
+        "with": {
+          "teamId": "YOUR_CURSOR_TEAM_ID"
+        }
+      },
+      "fetch": {
+        "http": {
+          "url": "https://cursor.com/api/dashboard/v2/usage-status?scope=user",
+          "headers": {
+            "Cookie": "WorkosCursorSessionToken={{token}}",
+            "x-cursor-team-id": "{{teamId}}",
+            "Origin": "https://cursor.com",
+            "Accept": "application/json"
+          },
+          "timeout": 15
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "grok-dashboard.js"
+        }
+      }
+    }
+  ],
+  "usageHistory": {
+    "grokSnapshots": "${GROK_HOME:-~/.grok}/agent-host/sessions/*/usage.json",
+    "records": {
+      "files": "${GROK_HOME:-~/.grok}/sessions/**/updates.jsonl",
+      "format": "jsonLines",
+      "where": {
+        "path": "$.params.update.sessionUpdate",
+        "equals": "turn_completed"
+      },
+      "at": "$.timestamp",
+      "id": [
+        "$.params._meta.eventId"
+      ],
+      "model": "$.params.update.usage.modelUsage#key",
+      "cost": "$.params.update.usage.costUsdTicks",
+      "costPer": 10000000000,
+      "tokens": {
+        "input": "$.params.update.usage.inputTokens",
+        "output": "$.params.update.usage.outputTokens",
+        "cacheWrite": "$.params.update.usage.cacheCreationTokens",
+        "cacheRead": "$.params.update.usage.cachedReadTokens",
+        "inputIncludesCacheRead": true
+      }
+    },
+    "sessionGap": 1800
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "profile": {
+    "id": "opencode-go",
+    "name": "OpenCode Go",
+    "links": {
+      "dashboard": "https://opencode.ai/auth"
+    },
+    "look": {
+      "symbol": "square.stack.3d.up.fill",
+      "icon": "OpenCodeIcon",
+      "color": {
+        "light": [
+          0.42,
+          0.28,
+          1
+        ],
+        "dark": [
+          0.52,
+          0.36,
+          1
+        ]
+      },
+      "gradientEnd": {
+        "light": [
+          0.3,
+          0.15,
+          0.8
+        ],
+        "dark": [
+          0.36,
+          0.2,
+          0.9
+        ]
+      }
+    }
+  },
+  "cli": "opencode",
+  "enabledByDefault": true,
+  "order": 180,
+  "usageHistory": {
+    "records": {
+      "sqlite": {
+        "path": "${XDG_DATA_HOME:-~/.local/share}/opencode/opencode.db",
+        "queries": [
+          { "requires": ["message", "session_message"], "query": "WITH rows AS ( SELECT id, 'assistant' AS role, CAST(json_extract(data, '$.time.created') AS INTEGER) AS ms, json_extract(data, '$.tokens.input') AS input, json_extract(data, '$.tokens.output') AS output, json_extract(data, '$.tokens.reasoning') AS reasoning, json_extract(data, '$.tokens.cache.write') AS cacheWrite, json_extract(data, '$.tokens.cache.read') AS cacheRead, json_extract(data, '$.cost') AS cost, COALESCE(json_extract(data, '$.model.id'), json_extract(data, '$.modelID'), '') AS model FROM session_message WHERE type = 'assistant' AND json_valid(data) AND json_type(data, '$.time.created') IN ('integer', 'real') UNION ALL SELECT id, json_extract(data, '$.role') AS role, CAST(json_extract(data, '$.time.created') AS INTEGER) AS ms, json_extract(data, '$.tokens.input') AS input, json_extract(data, '$.tokens.output') AS output, json_extract(data, '$.tokens.reasoning') AS reasoning, json_extract(data, '$.tokens.cache.write') AS cacheWrite, json_extract(data, '$.tokens.cache.read') AS cacheRead, json_extract(data, '$.cost') AS cost, COALESCE(json_extract(data, '$.modelID'), json_extract(data, '$.model.id'), '') AS model FROM message WHERE json_valid(data) AND json_extract(data, '$.role') = 'assistant' AND json_type(data, '$.time.created') IN ('integer', 'real') ) SELECT role, id, ms / 1000 AS at, input, output, reasoning, cacheWrite, cacheRead, cost, model FROM rows ORDER BY ms" },
+          { "requires": ["session_message"], "query": "WITH rows AS ( SELECT id, 'assistant' AS role, CAST(json_extract(data, '$.time.created') AS INTEGER) AS ms, json_extract(data, '$.tokens.input') AS input, json_extract(data, '$.tokens.output') AS output, json_extract(data, '$.tokens.reasoning') AS reasoning, json_extract(data, '$.tokens.cache.write') AS cacheWrite, json_extract(data, '$.tokens.cache.read') AS cacheRead, json_extract(data, '$.cost') AS cost, COALESCE(json_extract(data, '$.model.id'), json_extract(data, '$.modelID'), '') AS model FROM session_message WHERE type = 'assistant' AND json_valid(data) AND json_type(data, '$.time.created') IN ('integer', 'real') ) SELECT role, id, ms / 1000 AS at, input, output, reasoning, cacheWrite, cacheRead, cost, model FROM rows ORDER BY ms" },
+          { "requires": ["message"], "query": "WITH rows AS ( SELECT id, json_extract(data, '$.role') AS role, CAST(json_extract(data, '$.time.created') AS INTEGER) AS ms, json_extract(data, '$.tokens.input') AS input, json_extract(data, '$.tokens.output') AS output, json_extract(data, '$.tokens.reasoning') AS reasoning, json_extract(data, '$.tokens.cache.write') AS cacheWrite, json_extract(data, '$.tokens.cache.read') AS cacheRead, json_extract(data, '$.cost') AS cost, COALESCE(json_extract(data, '$.modelID'), json_extract(data, '$.model.id'), '') AS model FROM message WHERE json_valid(data) AND json_extract(data, '$.role') = 'assistant' AND json_type(data, '$.time.created') IN ('integer', 'real') ) SELECT role, id, ms / 1000 AS at, input, output, reasoning, cacheWrite, cacheRead, cost, model FROM rows ORDER BY ms" }
+        ]
+      },
+      "shapes": [
+        {
+          "where": { "path": "$.role", "equals": "assistant" },
+          "at": "$.at",
+          "id": ["$.id"],
+          "tokens": {
+            "input": "$.input",
+            "output": "$.output",
+            "reasoningOutput": "$.reasoning",
+            "cacheWrite": "$.cacheWrite",
+            "cacheRead": "$.cacheRead"
+          },
+          "cost": "$.cost",
+          "model": "$.model"
+        }
+      ]
+    },
+    "prices": {
+      "file": "opencode-prices.json"
+    },
+    "sessionGap": 1800
+  },
+  "settings": [],
+  "defaultDataSource": "api",
+  "dataSources": [
+    {
+      "kind": "api",
+      "label": "API",
+      "summary": "Reads your OpenCode Go usage from the OpenCode API",
+      "credential": {
+        "openCodeGo": true
+      },
+      "fetch": {
+        "http": {
+          "url": "https://opencode.ai/zen/go/v1/usage",
+          "timeout": 15,
+          "headers": {
+            "Authorization": "Bearer {{token}}",
+            "Accept": "application/json"
+          }
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "opencode-api.js"
+        }
+      },
+      "errors": {
+        "http.401": {
+          "sessionExpired": "Run `opencode auth login opencode-go` to refresh your Go key."
+        },
+        "http.403": "subscriptionRequired"
+      }
+    }
+  ]
+}

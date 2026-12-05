@@ -1,0 +1,43 @@
+{
+  "profile": {
+    "id": "kimi-other",
+    "name": "Kimi",
+    "look": {
+      "symbol": "k.square.fill",
+      "icon": "KimiIcon"
+    }
+  },
+  "enabledByDefault": false,
+  "order": 115,
+  "settings": [],
+  "defaultDataSource": "api",
+  "dataSources": [
+    {
+      "kind": "api",
+      "label": "Kimi Coding Plan",
+      "summary": "Reads the Kimi Coding Plan quota with its Keychain key",
+      "credential": {
+        "keychain": {
+          "service": "Liang Coding Plan",
+          "account": "kimi",
+          "token": "$"
+        }
+      },
+      "fetch": {
+        "http": {
+          "url": "https://api.kimi.com/coding/v1/usages",
+          "headers": {
+            "Authorization": "Bearer {{token}}",
+            "Accept": "application/json"
+          },
+          "timeout": 15
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "kimi-other.js"
+        }
+      }
+    }
+  ]
+}

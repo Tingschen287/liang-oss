@@ -1,0 +1,149 @@
+{
+  "profile": {
+    "id": "claude",
+    "name": "Claude",
+    "links": {
+      "dashboard": "https://claude.ai/new#settings/usage",
+      "dashboardByPlan": {
+        "claudeApi": "https://console.anthropic.com/settings/billing"
+      },
+      "status": "https://status.anthropic.com"
+    },
+    "look": {
+      "symbol": "brain.fill",
+      "icon": "ClaudeIcon",
+      "color": {
+        "light": [
+          0.95,
+          0.48,
+          0.38
+        ],
+        "dark": [
+          0.98,
+          0.55,
+          0.45
+        ]
+      },
+      "gradientEnd": {
+        "light": [
+          0.92,
+          0.45,
+          0.72
+        ],
+        "dark": [
+          0.85,
+          0.35,
+          0.65
+        ]
+      }
+    }
+  },
+  "cli": "claude",
+  "enabledByDefault": true,
+  "order": 10,
+  "defaultDataSource": "local",
+  "dataSources": [
+    {
+      "kind": "local",
+      "label": "Local cache",
+      "summary": "Reads the limits Claude Code keeps on this Mac: the statusline's latest, else the cache in ~/.claude.json. Liang never calls a Claude API.",
+      "fetch": {
+        "file": {
+          "path": [
+            "{{account.folder}}/.claude.json",
+            "${CLAUDE_CONFIG_DIR:-~}/.claude.json"
+          ],
+          "alongside": {
+            "live": "{{account.folder}}/liang-rate-limits.json"
+          }
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "claude-local.js"
+        }
+      }
+    }
+  ],
+  "setup": {
+    "title": "See your session and weekly limits",
+    "text": "Liang reads the limits Claude Code keeps on this Mac. Run Claude Code once so it caches them; Liang never calls a Claude API.",
+    "url": "https://claude.ai/code",
+    "button": "Set up Claude Code"
+  },
+  "usageHistory": {
+    "records": {
+      "files": "{{account.folder}}/projects/**/*.jsonl",
+      "format": "jsonLines",
+      "where": {
+        "path": "$.type",
+        "equals": "assistant"
+      },
+      "at": "$.timestamp",
+      "id": [
+        "$.message.id",
+        "$.requestId"
+      ],
+      "model": "$.message.model",
+      "project": "$.cwd",
+      "tokens": {
+        "input": "$.message.usage.input_tokens",
+        "output": "$.message.usage.output_tokens",
+        "cacheWrite": "$.message.usage.cache_creation_input_tokens",
+        "cacheWrite1h": "$.message.usage.cache_creation.ephemeral_1h_input_tokens",
+        "cacheRead": "$.message.usage.cache_read_input_tokens"
+      }
+    },
+    "prices": {
+      "file": "claude-prices.json"
+    },
+    "freeWhen": {
+      "localEndpoint": {
+        "file": [
+          "{{account.folder}}/.claude.json",
+          "${CLAUDE_CONFIG_DIR:-~}/.claude.json"
+        ],
+        "url": [
+          "$.env.ANTHROPIC_BASE_URL",
+          [
+            "$.providers[*].base_url",
+            "$.providers[*].env.ANTHROPIC_BASE_URL"
+          ]
+        ]
+      }
+    },
+    "sessionGap": 1800,
+    "otherApps": [
+      {
+        "label": "Claude Desktop",
+        "records": {
+          "files": "{{platform.appData}}/Claude/buddy-tokens.json",
+          "format": "json",
+          "at": {
+            "field": "$.tokens-today.date",
+            "format": "yyyy-MM-dd"
+          },
+          "tokens": {
+            "total": "$.tokens-today.tokens"
+          }
+        }
+      }
+    ]
+  },
+  "accounts": {
+    "folder": {
+      "default": "${CLAUDE_CONFIG_DIR:-~/.claude}",
+      "signedInAs": {
+        "file": [
+          "{{account.folder}}/.claude.json",
+          "${CLAUDE_CONFIG_DIR:-~}/.claude.json"
+        ],
+        "id": "$.oauthAccount.emailAddress",
+        "email": "$.oauthAccount.emailAddress",
+        "organization": "$.oauthAccount.displayName",
+        "billingType": "$.oauthAccount.billingType"
+      },
+      "notSignedIn": "No Claude login found in this folder. Run `CLAUDE_CONFIG_DIR=<folder> claude` and sign in, then choose the folder again."
+    }
+  }
+}

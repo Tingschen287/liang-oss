@@ -1,0 +1,71 @@
+{
+  "profile": {
+    "id": "claude-code-3p",
+    "name": "Claude Code · 第三方模型",
+    "look": {
+      "symbol": "terminal.fill",
+      "icon": "ClaudeIcon",
+      "color": {
+        "light": [
+          0.45,
+          0.45,
+          0.45
+        ],
+        "dark": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    }
+  },
+  "enabledByDefault": false,
+  "order": 900,
+  "settings": [],
+  "usageHistory": {
+    "records": {
+      "files": "~/.liang/history/claude-code-3p/projects/**/*.jsonl",
+      "format": "jsonLines",
+      "where": {
+        "path": "$.type",
+        "equals": "assistant"
+      },
+      "at": "$.timestamp",
+      "id": [
+        "$.message.id",
+        "$.requestId"
+      ],
+      "model": "$.message.model",
+      "project": "$.cwd",
+      "tokens": {
+        "input": "$.message.usage.input_tokens",
+        "output": "$.message.usage.output_tokens",
+        "cacheWrite": "$.message.usage.cache_creation_input_tokens",
+        "cacheWrite1h": "$.message.usage.cache_creation.ephemeral_1h_input_tokens",
+        "cacheRead": "$.message.usage.cache_read_input_tokens"
+      }
+    },
+    "prices": {
+      "file": "thirdparty-prices.json"
+    },
+    "sessionGap": 1800
+  },
+  "dataSources": [
+    {
+      "kind": "history",
+      "label": "History",
+      "summary": "Imported history only: no quota to read",
+      "fetch": {
+        "directory": {
+          "path": "~/.liang/history"
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "no-quota.js"
+        }
+      }
+    }
+  ],
+  "defaultDataSource": "history"
+}

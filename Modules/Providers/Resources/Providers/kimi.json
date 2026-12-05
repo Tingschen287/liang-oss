@@ -1,0 +1,77 @@
+{
+  "profile": {
+    "id": "kimi",
+    "name": "Kimi",
+    "look": {
+      "symbol": "k.square.fill",
+      "icon": "KimiIcon",
+      "color": {
+        "light": [
+          0.2,
+          0.55,
+          0.85
+        ],
+        "dark": [
+          0.3,
+          0.65,
+          0.95
+        ]
+      },
+      "gradientEnd": {
+        "light": [
+          0.1,
+          0.4,
+          0.7
+        ],
+        "dark": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    }
+  },
+  "enabledByDefault": false,
+  "order": 90,
+  "settings": [],
+  "defaultDataSource": "history",
+  "dataSources": [
+    {
+      "kind": "history",
+      "label": "History",
+      "summary": "Local Kimi Code session history",
+      "fetch": {
+        "directory": {
+          "path": "${KIMI_CODE_HOME:-~/.kimi-code}/sessions"
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "kimi-code.js"
+        }
+      }
+    }
+  ],
+  "usageHistory": {
+    "records": {
+      "files": "${KIMI_CODE_HOME:-~/.kimi-code}/sessions/**/wire.jsonl",
+      "format": "jsonLines",
+      "where": {
+        "path": "$.type",
+        "equals": "usage.record"
+      },
+      "at": "$.time",
+      "model": "$.model",
+      "tokens": {
+        "input": "$.usage.inputOther",
+        "output": "$.usage.output",
+        "cacheWrite": "$.usage.inputCacheCreation",
+        "cacheRead": "$.usage.inputCacheRead"
+      }
+    },
+    "prices": {
+      "file": "thirdparty-prices.json"
+    },
+    "sessionGap": 1800
+  }
+}

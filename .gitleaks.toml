@@ -1,0 +1,13 @@
+# Default gitleaks rules plus an allowlist for known false positives:
+# - Vendor/CSQLite/sqlite3.c: the SQLite amalgamation (macro names such as heap_limit64)
+# - fake JWT fixtures in tests whose payloads decode to "work-user" / "fixture-user"
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known false positives"
+paths = ['''^Vendor/CSQLite/sqlite3\.c$''']
+regexes = [
+  '''header\.eyJzdWIiOiJ3b3JrLXVzZXIifQ\.signature''',
+  '''header\.eyJzdWIiOiJmaXh0dXJlLXVzZXIifQ\.signature''',
+]

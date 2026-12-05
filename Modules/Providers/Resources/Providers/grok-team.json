@@ -1,0 +1,115 @@
+{
+  "profile": {
+    "id": "grok-team",
+    "name": "Grok 团队",
+    "links": {
+      "dashboard": "https://console.x.ai"
+    },
+    "look": {
+      "symbol": "x.square.fill",
+      "icon": "GrokIcon",
+      "color": {
+        "light": [
+          0.55,
+          0.5,
+          0.84
+        ],
+        "dark": [
+          0.6,
+          0.55,
+          0.9
+        ]
+      }
+    }
+  },
+  "enabledByDefault": true,
+  "order": 125,
+  "settings": [],
+  "defaultDataSource": "members",
+  "dataSources": [
+    {
+      "kind": "members",
+      "label": "Grok Dashboard members",
+      "summary": "The team's members' weekly included usage (their mean), read from the Members page's server data (with the account's synced-user id, which spares the page its bootstrap redirect)",
+      "credential": {
+        "keychain": {
+          "service": "Liang Coding Plan",
+          "account": "grok-cursor-session",
+          "token": "$"
+        },
+        "with": {
+          "teamId": "YOUR_CURSOR_TEAM_ID",
+          "syncedUser": "YOUR_SYNCED_USER_ID"
+        }
+      },
+      "fetch": {
+        "http": {
+          "url": "https://cursor.com/v2/members",
+          "headers": {
+            "Cookie": "WorkosCursorSessionToken={{token}}; cursor-web-target-synced-user={{syncedUser}}",
+            "x-cursor-team-id": "{{teamId}}",
+            "Origin": "https://cursor.com",
+            "RSC": "1",
+            "Next-Url": "/v2/members"
+          },
+          "timeout": 20
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "grok-team-members.js"
+        }
+      },
+      "fallback": "api"
+    },
+    {
+      "kind": "api",
+      "label": "Management API",
+      "summary": "The team's xAI billing through a read-only Management Key (Keychain): prepaid balance and this month's spend against its limit",
+      "credential": {
+        "keychain": {
+          "service": "Liang Coding Plan",
+          "account": "grok-management",
+          "token": "$"
+        },
+        "with": {
+          "teamId": "YOUR_XAI_TEAM_ID"
+        }
+      },
+      "fetch": {
+        "http": {
+          "steps": [
+            {
+              "name": "balance",
+              "optional": true,
+              "request": {
+                "url": "https://management-api.x.ai/v1/billing/teams/{{teamId}}/prepaid/balance",
+                "headers": {
+                  "Authorization": "Bearer {{token}}",
+                  "Accept": "application/json"
+                },
+                "timeout": 15
+              }
+            },
+            {
+              "name": "invoice",
+              "request": {
+                "url": "https://management-api.x.ai/v1/billing/teams/{{teamId}}/postpaid/invoice/preview",
+                "headers": {
+                  "Authorization": "Bearer {{token}}",
+                  "Accept": "application/json"
+                },
+                "timeout": 15
+              }
+            }
+          ]
+        }
+      },
+      "mapping": {
+        "script": {
+          "file": "grok-team.js"
+        }
+      }
+    }
+  ]
+}

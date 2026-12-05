@@ -1,0 +1,285 @@
+<title>量字标 第二轮</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&text=%E9%87%8F%E5%AD%97%E6%A0%87%E7%AC%AC%E4%BA%8C%E8%BD%AE%E8%8B%B9%E6%9E%9C%E7%9A%84%E5%81%9A%E6%B3%95%E6%80%8E%E4%B9%88%E9%80%89%E6%8B%86%E6%B7%B7%E6%90%AD&display=swap">
+<style>
+/* Layout: the character taken apart once at the top, then one wide sheet per design school (a five-step morph strip, the icon at three sizes, the mark in the menu bar, capsule and panel), then the choice. Colors are Liang's Theme.swift tokens. */
+:root {
+  --bg: #FAF9F5; --panel: #F4F2EC; --border: #E3DFD6; --text: #141413; --muted: #6B6A64;
+  --accent: #C96A4A; --capsule: #EFECE5; --menubar: #E9E6E0; --menubar-fg: #141413;
+  --serif: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --capsule: #2B2926; --menubar: #2E2C2A; --menubar-fg: #F0EEE9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --capsule: #2B2926; --menubar: #2E2C2A; --menubar-fg: #F0EEE9; color-scheme: dark }
+
+body { background: var(--bg); color: var(--text); font: 14px/1.65 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font: 700 30px/1.25 var(--serif); margin: 0; text-wrap: balance; }
+h2 { font: 700 21px/1.3 var(--serif); margin: 0; text-wrap: balance; }
+h3 { font: 600 13px/1.3 var(--sans); margin: 0; color: var(--muted); letter-spacing: .04em; }
+p { margin: 0; }
+header { display: flex; flex-direction: column; gap: 10px; max-width: 700px; }
+.lede { color: var(--muted); }
+
+.anatomy { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.parts { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.part { display: flex; align-items: center; gap: 8px; background: var(--panel); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.part i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.part b { font: 700 16px/1 var(--serif); }
+
+.school { border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.school-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; }
+@media (max-width: 720px) { .school-head { grid-template-columns: 1fr; } }
+.who { font: 600 12px/1 var(--sans); letter-spacing: .1em; color: var(--accent); }
+.principle { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 13.5px; }
+.principle b { color: var(--text); font-weight: 600; }
+
+.strip { display: flex; align-items: flex-start; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.frame { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1 0 104px; min-width: 104px; }
+.frame .tile { width: 96px; height: 96px; border-radius: 12px; background: var(--panel); display: grid; place-items: center; color: var(--text); }
+.frame .cap { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.4; max-width: 118px; }
+.frame .cap b { display: block; color: var(--text); font-weight: 600; }
+.arrow { color: var(--muted); padding-top: 40px; flex: none; font-size: 14px; }
+
+.row { display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; }
+.icons { display: flex; align-items: flex-end; gap: 18px; background: var(--panel); border-radius: 12px; padding: 18px 20px; }
+.icons svg { filter: drop-shadow(0 3px 6px rgba(20,20,19,.18)); }
+.size { font: 11px/1 var(--sans); color: var(--muted); text-align: center; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.surfaces { display: flex; flex-direction: column; gap: 10px; justify-content: center; min-width: 0; }
+.menubar { display: inline-flex; align-items: center; gap: 6px; background: var(--menubar); color: var(--menubar-fg);
+  border-radius: 6px; padding: 3px 10px; font: 500 13px/18px var(--sans); font-variant-numeric: tabular-nums; width: fit-content; }
+.menubar .sys { display: inline-flex; gap: 10px; margin-left: 14px; opacity: .55; }
+.capsule { display: inline-flex; align-items: center; gap: 10px; background: var(--capsule); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px; width: fit-content; }
+.capsule b { font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.phead { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border: 1px solid var(--border);
+  border-radius: 10px; width: fit-content; }
+.phead div { display: flex; flex-direction: column; gap: 2px; }
+.phead strong { font: 600 12px/1.2 var(--sans); }
+.phead span { font: 11px/1.2 var(--sans); color: var(--muted); }
+.trade { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.trade b { color: var(--text); font-weight: 600; }
+
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.box { border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.box.lean { background: var(--panel); }
+.tiny { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.tiny figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+li::marker { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>量字标 第二轮</h1>
+    <p class="lede">这一轮只从“量”字本身出发：先拆出字骨，再按三家设计团队各自的习惯去加粗、修圆、取舍笔画，最后压成扁平的标。三条路用的是同一副字骨，比例完全一样，差别只在笔宽、转角、连接方式和颜色。</p>
+  </header>
+
+  <section class="anatomy">
+    <div id="anatomy-art"></div>
+    <div class="parts">
+      <span class="part"><i style="background:#C96A4A"></i><b>日</b>顶上的方框，三道横</span>
+      <span class="part"><i style="background:#D9A441"></i><b>一</b>最长的一横，全字的腰线</span>
+      <span class="part"><i style="background:#5A8F7B"></i><b>里</b>下面的方框，中竖一直穿到底</span>
+      <span class="part"><i style="background:#6E7FC4"></i><b>土</b>收底的两横</span>
+      <p class="lede" style="width:100%;font-size:13px">一共十二画，其中九道是横。横多、方框多，所以“量”天生适合做成整齐的块面；难点在小尺寸：16 像素的菜单栏里塞九道横会糊，三条路都在这里做了不同的取舍。</p>
+    </div>
+  </section>
+
+  <div id="schools" style="display:flex;flex-direction:column;gap:28px"></div>
+
+  <section class="compare">
+    <div class="box">
+      <h2>放到最小再比一次</h2>
+      <p class="lede" style="font-size:13px">菜单栏和胶囊里的真实尺寸。小标最后看的不是细节，而是轮廓和黑白分量。</p>
+      <div class="tiny" id="tiny"></div>
+    </div>
+    <div class="box lean">
+      <h2>怎么选</h2>
+      <ol>
+        <li><b>要一眼认出是“量”</b>：Claude 那条。它留着书写的结构，“日”的中横不碰右边、横画微微上扬，这些是印刷体里才有的真细节。</li>
+        <li><b>要最像一个现代 App 图标</b>：苹果那条。实心字块配渐变底，放在启动台里和系统 App 站在一起不违和，16 像素也最扎实。</li>
+        <li><b>要最有“产品感”、最克制</b>：ChatGPT 那条。黑白、细线、一根中轴从上贯到底，像一把量尺。</li>
+      </ol>
+      <p class="lede" style="font-size:13px">也可以混搭：比如苹果的实心字块，加上 Claude 的“日中横不碰右边”。挑一条，或者指出喜欢哪一步，我从那一步接着往下推。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const SONG = "'Songti SC','Noto Serif SC','STSong',serif";
+const CLAY = '#C96A4A';
+let uid = 0;
+
+// One skeleton for all three schools, on a 100 grid: 日 box, 一, 里 box with its stem, 土's short and long strokes.
+const SUN = { x1: 34.8, x2: 65.2, y1: 13.8, y2: 33.2, mid: 23.5 };
+const ONE = { x1: 20, x2: 80, y: 42.8 };
+const LI = { x1: 32.8, x2: 67.2, y1: 52.4, y2: 71.8, mid: 62.1 };
+const TU = { x1: 37, x2: 63, y: 81.5 };
+const BASE = { x1: 22, x2: 78, y: 91.2 };
+const fit = s => `translate(50 50) scale(${s}) translate(-50 -52.5)`;
+
+/** Draws the skeleton with one school's pen: width, caps, corner radius, and whether it writes by hand or runs an axis. */
+function pen(o) {
+  const c = o.color, w = o.w, cap = o.cap || 'round', join = o.join || 'round';
+  const line = d => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="${join}"/>`;
+  const box = (b, rx) => `<rect x="${b.x1}" y="${b.y1}" width="${b.x2 - b.x1}" height="${b.y2 - b.y1}" rx="${rx}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="${join}"/>`;
+  let out = '';
+  if (o.hand) {
+    // Written, not drawn: the left stroke apart from the 横折, 横折's vertical running a little past the floor,
+    // 日's middle stroke stopping short of the right side, and the long strokes rising slightly to the right.
+    for (const [b, open] of [[SUN, true], [LI, false]]) {
+      out += line(`M${b.x1} ${b.y1 + .4} L${b.x1 + .3} ${b.y2}`);
+      out += line(`M${b.x1} ${b.y1} L${b.x2} ${b.y1 - .5} L${b.x2 - .3} ${b.y2 + 1.4}`);
+      out += line(`M${b.x1} ${b.mid} L${open ? b.x2 - 5 : b.x2} ${b.mid - .3}`);
+      out += line(`M${b.x1} ${b.y2} L${b.x2} ${b.y2 - .3}`);
+    }
+    out += line(`M${ONE.x1} ${ONE.y + .7} Q50 ${ONE.y - 1.3} ${ONE.x2} ${ONE.y - .4}`);
+    out += line(`M50 ${LI.y1} L50.3 ${BASE.y}`);
+    out += line(`M${TU.x1 + 1} ${TU.y + .3} Q50 ${TU.y - .7} ${TU.x2 - 1} ${TU.y - .3}`);
+    out += line(`M${BASE.x1} ${BASE.y + .5} Q50 ${BASE.y - 1.5} ${BASE.x2} ${BASE.y - .7}`);
+  } else {
+    out += box(SUN, o.rx) + line(`M${SUN.x1} ${SUN.mid} H${SUN.x2}`);
+    out += line(`M${ONE.x1} ${ONE.y} H${ONE.x2}`);
+    out += box(LI, o.rx) + line(`M${LI.x1} ${LI.mid} H${LI.x2}`);
+    out += line(`M50 ${o.axis ? SUN.y2 : LI.y1} V${BASE.y}`);
+    if (!o.dropTu) out += line(`M${TU.x1} ${TU.y} H${TU.x2}`);
+    out += line(`M${BASE.x1} ${BASE.y} H${BASE.x2}`);
+  }
+  return `<g transform="${fit(o.scale || .78)}">${out}</g>`;
+}
+
+function skeleton(color) {
+  const nodes = [[SUN.x1, SUN.y1], [SUN.x2, SUN.y1], [SUN.x1, SUN.y2], [SUN.x2, SUN.y2], [LI.x1, LI.y1], [LI.x2, LI.y1],
+    [LI.x1, LI.y2], [LI.x2, LI.y2], [50, LI.y1], [50, BASE.y], [ONE.x1, ONE.y], [ONE.x2, ONE.y], [BASE.x1, BASE.y], [BASE.x2, BASE.y]];
+  return pen({ color: 'currentColor', w: 1.3, cap: 'butt', join: 'miter', rx: 0 }).replace('</g>',
+    nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${color}"/>`).join('') + '</g>');
+}
+
+const songti = (fill = 'currentColor') =>
+  `<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="${SONG}" font-size="66" fill="${fill}">量</text>`;
+const svg = (body, size, label) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
+
+const schools = [
+  {
+    who: '如果我是苹果的设计师', name: '实心字块',
+    principle: [
+      '<b>苹果先问“这个图标在 16 像素还认不认得出”。</b>所以把每一画加粗到彼此只隔一道窄缝，整个字变成一块实心的形，笔画之间的缝本身成了图案，这就是 SF Symbols 和系统 App 图标的做法。',
+      '底板用一层从上到下的暖色渐变，模拟光从上方打下来；字是纯白，不加描边、不加阴影。转角只做很小的圆，保证字形方正、有分量。',
+    ],
+    steps: [
+      { cap: '加粗', note: '笔宽统一到 5.6，缝宽统一到 4', draw: () => pen({ color: 'currentColor', w: 5.6, cap: 'butt', join: 'miter', rx: 0 }) },
+      { cap: '修圆', note: '笔端和外角做小圆，内角保持直', draw: () => pen({ color: 'currentColor', w: 5.6, rx: 2.2 }) },
+      { cap: '成标', note: '白字落在渐变底上', draw: () => applePlate() + pen({ color: '#FFFFFF', w: 5.6, rx: 2.2 }), bare: true },
+    ],
+    icon: () => applePlate() + pen({ color: '#FFFFFF', w: 5.6, rx: 2.2 }),
+    mark: () => pen({ color: 'currentColor', w: 6.4, rx: 2.2, scale: .92 }),
+    good: '最扎实，菜单栏 16 像素仍然是一个清楚的方块轮廓；和系统 App 图标放在一起最协调。',
+    risk: '笔画多、缝窄，32 像素以下中间的横会并成色块，只剩外形。',
+  },
+  {
+    who: '如果我是 Claude 的设计师', name: '书写的量',
+    principle: [
+      '<b>Claude 的品牌在意“人味”。</b>不把字画成仪器，而是留下写字的痕迹：左竖和横折分成两笔，横折的竖略微出头；“日”的中横只连左边、不碰右边；长横带一点向右上扬的弧度。这些都是宋体和楷体里本来就有的细节。',
+      '颜色沿用 Liang 现在的陶土色和象牙底，笔端全部圆头，像用一支圆头笔一口气写完。',
+    ],
+    steps: [
+      { cap: '圆头', note: '笔宽 5，全部圆头圆角', draw: () => pen({ color: 'currentColor', w: 5, rx: 1.8 }) },
+      { cap: '找回笔意', note: '拆成笔顺，中横让出右边，长横上扬', draw: () => pen({ color: 'currentColor', w: 5, hand: true }) },
+      { cap: '成标', note: '陶土色写在象牙底上', draw: () => claudePlate() + pen({ color: '#D97757', w: 5, hand: true }), bare: true },
+    ],
+    icon: () => claudePlate() + pen({ color: '#D97757', w: 5, hand: true }),
+    mark: () => pen({ color: 'currentColor', w: 5.8, hand: true, scale: .92 }),
+    good: '最像“量”这个字，读得出名字；和现在的界面气质最接近，换上去几乎不用改别的。',
+    risk: '线比苹果那版细，16 像素时偏轻；“书写感”要在 64 像素以上才看得出来。',
+  },
+  {
+    who: '如果我是 ChatGPT 的设计师', name: '一根量尺',
+    principle: [
+      '<b>OpenAI 的标讲究“构造”：</b>一种线宽、一种圆角、黑白两色，形状像是用圆规和直尺画出来的。这里所有转角的半径都等于横画间距的一半，所以“日”和“里”的四角是正好的四分之一圆。',
+      '再做一处延伸：中竖不再从“里”开始，而是从“日”的底边一路贯穿到底，把全字串成一个整体，像一把带刻度的尺。',
+    ],
+    steps: [
+      { cap: '几何化', note: '线宽 3.4，转角半径取间距一半', draw: () => pen({ color: 'currentColor', w: 3.4, rx: 4.85 }) },
+      { cap: '贯通中轴', note: '中竖上延到“日”，全字连成一体', draw: () => pen({ color: 'currentColor', w: 3.4, rx: 4.85, axis: true }) },
+      { cap: '成标', note: '白线落在黑底上', draw: () => openaiPlate() + pen({ color: '#FFFFFF', w: 3.4, rx: 4.85, axis: true }), bare: true },
+    ],
+    icon: () => openaiPlate() + pen({ color: '#FFFFFF', w: 3.4, rx: 4.85, axis: true }),
+    mark: () => pen({ color: 'currentColor', w: 4.6, rx: 4.85, axis: true, dropTu: true, scale: .92 }),
+    good: '最克制、最有“工具”的气质；中轴把“量”和“尺”连在一起，有一个说得出的想法。',
+    risk: '细线在小尺寸最吃亏，所以菜单栏版本省掉了“土”的短横、加粗了线；黑底在 Liang 的暖色界面里会显得冷。',
+  },
+];
+
+function plateShape(fill, stroke = 'rgba(20,20,19,.08)') {
+  return `<rect x="10" y="10" width="80" height="80" rx="18" fill="${fill}"/>
+    <rect x="10.25" y="10.25" width="79.5" height="79.5" rx="17.8" fill="none" stroke="${stroke}" stroke-width=".5"/>`;
+}
+function applePlate() {
+  const g = 'ap' + (++uid), h = 'aph' + uid;
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9956F"/><stop offset="1" stop-color="#C2553A"/></linearGradient>
+    <linearGradient id="${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+    ${plateShape(`url(#${g})`)}<rect x="10" y="10" width="80" height="80" rx="18" fill="url(#${h})"/>`;
+}
+function claudePlate() {
+  const g = 'cp' + (++uid);
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#F0EBE0"/></linearGradient></defs>${plateShape(`url(#${g})`)}`;
+}
+function openaiPlate() {
+  const g = 'op' + (++uid);
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A2A"/><stop offset="1" stop-color="#0E0E0E"/></linearGradient></defs>${plateShape(`url(#${g})`, 'rgba(255,255,255,.08)')}`;
+}
+
+const sourceRing = (color, frac) => {
+  const c = 2 * Math.PI * 38;
+  return `<svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="12"/><circle cx="50" cy="50" r="38" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * frac} ${c}" transform="rotate(-90 50 50)"/></svg>`;
+};
+
+document.getElementById('anatomy-art').innerHTML = (() => {
+  const tint = { sun: '#C96A4A', one: '#D9A441', li: '#5A8F7B', tu: '#6E7FC4' };
+  const l = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const r = (b, c) => `<rect x="${b.x1}" y="${b.y1}" width="${b.x2 - b.x1}" height="${b.y2 - b.y1}" rx="1.5" fill="none" stroke="${c}" stroke-width="5"/>`;
+  const art = `<g transform="${fit(.82)}">${r(SUN, tint.sun)}${l(`M${SUN.x1} ${SUN.mid} H${SUN.x2}`, tint.sun)}${l(`M${ONE.x1} ${ONE.y} H${ONE.x2}`, tint.one)}
+    ${r(LI, tint.li)}${l(`M${LI.x1} ${LI.mid} H${LI.x2}`, tint.li)}${l(`M50 ${LI.y1} V${LI.y2 + 4}`, tint.li)}
+    ${l(`M50 ${LI.y2 + 4} V${BASE.y}`, tint.tu)}${l(`M${TU.x1} ${TU.y} H${TU.x2}`, tint.tu)}${l(`M${BASE.x1} ${BASE.y} H${BASE.x2}`, tint.tu)}</g>`;
+  return `<div style="display:flex;gap:16px;align-items:center;color:var(--text)">${svg(songti(), 120, '宋体量字')}<span style="color:var(--muted)">→</span>${svg(art, 120, '量字拆成日、一、里、土四部分')}</div>`;
+})();
+
+document.getElementById('schools').innerHTML = schools.map(s => {
+  const frames = [
+    { cap: '原字', note: '宋体“量”', body: songti() },
+    { cap: '拆骨', note: '只留中线，标出转折点', body: skeleton(CLAY) },
+    ...s.steps.map(st => ({ cap: st.cap, note: st.note, body: st.draw() })),
+  ];
+  return `<article class="school">
+    <div class="school-head">
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="who">${s.who}</span><h2>${s.name}</h2></div>
+      <div class="principle">${s.principle.map(p => `<p>${p}</p>`).join('')}</div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">变形过程</h3>
+      <div class="strip">${frames.map((f, i) => `${i ? '<span class="arrow">→</span>' : ''}
+        <div class="frame"><div class="tile">${svg(f.body, 88)}</div><div class="cap"><b>${f.cap}</b>${f.note}</div></div>`).join('')}</div>
+    </div>
+    <div class="row">
+      <div class="icons">${[128, 64, 32].map(z => `<div>${svg(s.icon(), z, `${s.name} 图标 ${z} 像素`)}<div class="size">${z}</div></div>`).join('')}</div>
+      <div class="surfaces">
+        <span class="menubar">${svg(s.mark(), 16)}3.4M<span class="sys">${sourceRing('currentColor', .6)}</span></span>
+        <span class="capsule">${svg(s.mark(), 18)}<b>3.4M</b>${sourceRing('#D97757', .72)}${sourceRing('#8A877F', .38)}${sourceRing('#3F7FE0', .2)}</span>
+        <span class="phead">${svg(s.mark(), 26)}<div><strong>Liang</strong><span>数据 2 分钟前</span></div></span>
+      </div>
+    </div>
+    <div class="trade"><span><b>好处</b>　${s.good}</span><span><b>顾虑</b>　${s.risk}</span></div>
+  </article>`;
+}).join('');
+
+document.getElementById('tiny').innerHTML = schools.map(s =>
+  `<figure>${svg(s.icon(), 32, `${s.name} 32 像素`)}<span class="menubar" style="padding:3px 8px">${svg(s.mark(), 16)}</span>${s.name}</figure>`).join('');
+</script>

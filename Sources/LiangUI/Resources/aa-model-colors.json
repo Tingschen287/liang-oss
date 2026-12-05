@@ -1,0 +1,27 @@
+{
+  "_source": "Artificial Analysis 首页图表图例圆点，以及页面数据里 creator.color。查询日期 2026-10-30。https://artificialanalysis.ai/",
+  "_queried": "2026-10-30",
+  "_note": "aa 是图表上标注的原色。light / dark 是画在 Liang 底色上的颜色：浅色底 #FAF9F5、深色底 #1D1C1A。原色对比度低于 3:1 时，只沿原色向黑或向白挪到刚好可读，色相不动。同一厂商的模型用同一个颜色。fallback 给表里对不上的模型，按模型名固定取一格。",
+  "creators": [
+    {"id": "deepseek", "name": "DeepSeek", "maker": "deepseek", "match": ["deepseek"], "aa": "#2243E6", "light": "#2243E6", "dark": "#3957E9"},
+    {"id": "zai", "name": "Z AI", "maker": "zai", "match": ["glm", "zhipu", "z-ai", "zai"], "aa": "#1C7FF8", "light": "#1C7FF8", "dark": "#1C7FF8"},
+    {"id": "anthropic", "name": "Anthropic", "maker": "claude", "match": ["claude", "opus", "sonnet", "haiku", "fable", "mythos"], "aa": "#CC785C", "light": "#CC785C", "dark": "#CC785C"},
+    {"id": "openai", "name": "OpenAI", "maker": "codex", "match": ["gpt", "openai", "codex"], "aa": "#1F1F1F", "light": "#1F1F1F", "dark": "#676767"},
+    {"id": "google", "name": "Google", "maker": "google", "match": ["gemini", "gemma"], "aa": "#34A853", "light": "#33A351", "dark": "#34A853"},
+    {"id": "kimi", "name": "Kimi", "maker": "kimi", "match": ["kimi", "moonshot"], "aa": "#047AFE", "light": "#047AFE", "dark": "#047AFE"},
+    {"id": "minimax", "name": "MiniMax", "maker": "minimax", "match": ["minimax"], "aa": "#EB3568", "light": "#EB3568", "dark": "#EB3568"},
+    {"id": "xai", "name": "SpaceXAI", "maker": "grok", "match": ["grok"], "aa": "#736CD3", "light": "#736CD3", "dark": "#736CD3"},
+    {"id": "alibaba", "name": "Alibaba", "match": ["qwen"], "aa": "#FF7018", "light": "#EE6816", "dark": "#FF7018"},
+    {"id": "meta", "name": "Meta", "match": ["llama"], "aa": "#0089F4", "light": "#0089F4", "dark": "#0089F4"},
+    {"id": "mistral", "name": "Mistral", "match": ["mistral"], "aa": "#F32E02", "light": "#F32E02", "dark": "#F32E02"},
+    {"id": "nvidia", "name": "NVIDIA", "match": ["nvidia", "nemotron"], "aa": "#76B900", "light": "#669F00", "dark": "#76B900"}
+  ],
+  "fallback": [
+    {"light": "#A15C38", "dark": "#C9845C"},
+    {"light": "#5E6E99", "dark": "#8AA0C4"},
+    {"light": "#7A5E99", "dark": "#A78CC4"},
+    {"light": "#3E7A68", "dark": "#5EAE96"},
+    {"light": "#99556E", "dark": "#C4849C"},
+    {"light": "#6E7A3E", "dark": "#9AAA62"}
+  ]
+}

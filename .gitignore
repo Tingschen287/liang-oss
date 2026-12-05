@@ -1,0 +1,10 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+DerivedData/
+.DS_Store
+# 本地凭据与数据，永不入库
+*.local.json
+*.sqlite
+*.db
+build/

@@ -1,0 +1,182 @@
+<title>Liang 标识候选</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&text=%E9%87%8FLiang%E6%A0%87%E8%AF%86%E5%80%99%E9%80%89&display=swap">
+<style>
+/* Layout: one column of reading text, then a two-up grid of candidate sheets, each showing the icon at three sizes and the mark in two real surfaces. Colors are Liang's own Theme.swift tokens. */
+:root {
+  --bg: #FAF9F5; --panel: #F4F2EC; --border: #E3DFD6; --text: #141413; --muted: #6B6A64;
+  --track: #E7E3DA; --accent: #C96A4A; --capsule: #EFECE5; --capsule-fg: #141413;
+  --serif: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --track: #37332D; --capsule: #2B2926; --capsule-fg: #F0EEE9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --track: #37332D; --capsule: #2B2926; --capsule-fg: #F0EEE9; color-scheme: dark }
+
+body { background: var(--bg); color: var(--text); font: 14px/1.6 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px; }
+header { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+h1 { font: 700 30px/1.25 var(--serif); margin: 0; text-wrap: balance; }
+h2 { font: 700 19px/1.3 var(--serif); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.fact { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; color: var(--muted); font-size: 13px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+.card { border: 1px solid var(--border); border-radius: 14px; background: var(--bg); padding: 20px;
+  display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card-head { display: flex; gap: 12px; align-items: baseline; }
+.tag { font: 600 12px/1 var(--sans); letter-spacing: .08em; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 4px; padding: 4px 6px; flex: none; }
+.concept { color: var(--muted); font-size: 13px; }
+.icons { display: flex; align-items: flex-end; gap: 18px; background: var(--panel); border-radius: 10px;
+  padding: 18px; flex-wrap: wrap; }
+.icons svg { filter: drop-shadow(0 2px 4px rgba(20,20,19,.16)); flex: none; }
+.size { font: 11px/1 var(--sans); color: var(--muted); text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.surfaces { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.label { font: 11px/1 var(--sans); color: var(--muted); letter-spacing: .04em; width: 100%; }
+.capsule { display: inline-flex; align-items: center; gap: 10px; background: var(--capsule); color: var(--capsule-fg);
+  border-radius: 999px; padding: 6px 12px; border: 1px solid var(--border); }
+.capsule b { font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.phead { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.phead div { display: flex; flex-direction: column; gap: 2px; }
+.phead strong { font: 600 12px/1.2 var(--sans); }
+.phead span { font: 11px/1.2 var(--sans); color: var(--muted); }
+.notes { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.notes b { color: var(--text); font-weight: 600; }
+
+section.talk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.box { border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.box.lean { background: var(--panel); }
+ol, ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+li::marker { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Liang 标识候选</h1>
+    <p class="lede">六个方向。每个都展示 App 图标在 128、64、32 三种尺寸下的样子，以及放进悬浮胶囊和面板头之后的效果。App 图标出现在 Finder、启动台、登录项和“关于”窗口；界面里的小标出现在胶囊和面板左上角。</p>
+    <p class="fact">现在的“量”实际是宋体：面板指定的 Iowan Old Style 没有中文字形，系统回退到了 Songti SC。A、B、D 沿用这个字。</p>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="talk">
+    <div class="box lean">
+      <h2>我的倾向</h2>
+      <p>App 图标用 <b>D 字入环</b>，界面里的小标保持纯“量”字（A 的样子）。</p>
+      <ul>
+        <li>圆环是 Liang 里出现最多的形状：菜单栏、胶囊、每个来源的额度都是环。图标里有环，打开 App 时能一眼对上。</li>
+        <li>宋体“量”沿用现在的气质，换图标不用改界面。</li>
+        <li>缩到 32 像素时，陶土色的弧比字先被认出来，小尺寸也不糊。</li>
+      </ul>
+      <p>想要更独特、不依赖任何字体的，选 <b>F 九横</b>：九道横全是自己画的矩形，没有字体授权问题，以后每道横还能换成不同来源的颜色。</p>
+    </div>
+    <div class="box">
+      <h2>要你定的三件事</h2>
+      <ol>
+        <li>图标用“字”（A、B、D、F）还是“图”（C、E）？</li>
+        <li>只换 App 图标，还是胶囊和面板头的小标也一起换？</li>
+        <li>菜单栏现在只在首次加载前显示“量”，之后是额度环加数字。要不要在最前面常驻一个小标？我建议不加，菜单栏空间很紧。</li>
+      </ol>
+      <p class="concept">选定后我把它做成 1024 的 .icns 打进 App。若以后要公开发布，字形改用思源宋体（开源授权）描成路径，而不是直接用系统宋体。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const INK = '#141413', IVORY = '#FAF9F5', CLAY = '#C96A4A';
+const SONG = "'Songti SC','Noto Serif SC','STSong',serif";
+let uid = 0;
+
+const glyph = (size, fill, y = 50, weight = 400) =>
+  `<text x="50" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${SONG}" font-size="${size}" font-weight="${weight}" fill="${fill}">量</text>`;
+const arc = (r, w, frac, color, opacity = 1) => {
+  const c = 2 * Math.PI * r;
+  return `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-opacity="${opacity}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(c * frac).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 50 50)"/>`;
+};
+const ring = (r, w, frac, fg) => arc(r, w, 1, fg, .14).replace('stroke-linecap="round" ', '') + arc(r, w, frac, CLAY);
+
+// The nine horizontal strokes of 量 (日 / 一 / 里 / 土), then its five verticals, on a 100 grid.
+const H = [[36, 64, 24], [36, 64, 30.5], [36, 64, 37], [24, 76, 44, 1], [34, 66, 51], [34, 66, 57.5], [34, 66, 64], [38, 62, 70.5], [24, 76, 77]];
+const V = [[36, 40, 22, 39], [60, 64, 22, 39], [34, 38, 49, 66], [62, 66, 49, 66], [48, 52, 49, 79]];
+const bars = fg =>
+  H.map(([a, b, y, hot]) => `<rect x="${a}" y="${y - 2}" width="${b - a}" height="4" rx="1" fill="${hot ? CLAY : fg}"/>`).join('') +
+  V.map(([a, b, y1, y2]) => `<rect x="${a}" y="${y1}" width="${b - a}" height="${y2 - y1}" rx="1" fill="${fg}"/>`).join('');
+
+const ticks = fg => Array.from({ length: 40 }, (_, i) => {
+  const t = (i * 9 - 90) * Math.PI / 180, major = i % 5 === 0;
+  const r1 = 32, r2 = major ? 27 : 29.5;
+  return `<line x1="${(50 + r1 * Math.cos(t)).toFixed(2)}" y1="${(50 + r1 * Math.sin(t)).toFixed(2)}" x2="${(50 + r2 * Math.cos(t)).toFixed(2)}" y2="${(50 + r2 * Math.sin(t)).toFixed(2)}" stroke="${fg}" stroke-opacity="${major ? .7 : .35}" stroke-width="${major ? 1.8 : 1.1}" stroke-linecap="round"/>`;
+}).join('');
+
+const vessel = fg => {
+  const id = 'jar' + (++uid);
+  return `<clipPath id="${id}"><rect x="32" y="46" width="36" height="32" rx="7"/></clipPath>
+    <path d="M33 22 H67 L55 35 V41 H45 V35 Z" fill="${fg}"/>
+    <rect x="32" y="61" width="36" height="20" fill="${CLAY}" clip-path="url(#${id})"/>
+    <rect x="30" y="44" width="40" height="36" rx="9" fill="none" stroke="${fg}" stroke-width="4"/>
+    <line x1="32" y1="53.5" x2="39" y2="53.5" stroke="${fg}" stroke-width="2.4" stroke-linecap="round"/>`;
+};
+
+const seal = small => {
+  const id = 'rough' + (++uid);
+  const filter = small ? '' : `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>`;
+  return `${filter}<g ${small ? '' : `filter="url(#${id})"`}><rect x="25" y="25" width="50" height="50" rx="5" fill="${CLAY}"/>${glyph(40, IVORY, 50, 700)}</g>`;
+};
+
+const candidates = [
+  { tag: 'A', name: '宋体量', concept: '把现在的样子定型：象牙底上一个宋体“量”，下面一道陶土色短线，像量尺上的刻线。',
+    body: fg => glyph(50, fg, 48) + `<rect x="42" y="76" width="16" height="2.6" rx="1.3" fill="${CLAY}"/>`, crop: '21 21 58 58',
+    good: '和现在的界面完全一致，零迁移成本。', risk: '最像“一个字”，辨识度靠字体，独特性一般。' },
+  { tag: 'B', name: '朱印', concept: '陶土色方印，阴刻一个宋体“量”，边缘带一点印泥的毛糙。',
+    body: (fg, small) => seal(small), crop: '22 22 56 56',
+    good: '中文感最强，在启动台一排图标里很跳。', risk: '小尺寸只剩一个色块；印章题材用的人多。' },
+  { tag: 'C', name: '刻度环', concept: '四十道刻度围一圈，里面一道陶土色的弧，像表盘上的用量。不放字。',
+    body: fg => ticks(fg) + ring(19, 7, .68, fg) + `<circle cx="50" cy="50" r="3" fill="${fg}"/>`, crop: '14 14 72 72',
+    good: '一看就是“量东西”的工具，和界面里的额度环同源。', risk: '没有名字的痕迹；菜单栏本来就有个环，容易分不清哪个是标、哪个是数据。' },
+  { tag: 'D', name: '字入环', concept: '宋体“量”放进一道走到七成的陶土色环里：字是名字，环是用量。',
+    body: fg => ring(29, 5, .68, fg) + glyph(32, fg, 49), crop: '16 16 68 68',
+    good: '名字和功能都在；大图看字，小图看环。', risk: '胶囊里 18 像素时，环里的字只剩约 9 像素。' },
+  { tag: 'E', name: '量器', concept: '常见的字源说法里，“量”画的是口袋上架一个漏斗，用来量粮食。这里画成漏斗加一只装了半满的罐。',
+    body: fg => vessel(fg), crop: '20 21 60 60',
+    good: '有来历、能讲故事，形状简单，小尺寸清楚。', risk: '要解释才知道和“量”有关；乍看像咖啡或化学 App。' },
+  { tag: 'F', name: '九横', concept: '“量”有九道横。把它用矩形重新画一遍，最长的那道“一”涂成陶土色，像一根被点亮的数据条。',
+    body: fg => bars(fg), crop: '18 18 64 64',
+    good: '不依赖任何字体，完全是自己的形；以后每道横都能换成来源色。', risk: '几何化后笔画密，32 像素以下会糊成一块。' },
+];
+
+function icon(c, size) {
+  const id = 'sheen' + (++uid);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name} 图标 ${size} 像素">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEE6"/></linearGradient></defs>
+    <rect x="10" y="10" width="80" height="80" rx="18" fill="url(#${id})"/>
+    <rect x="10.25" y="10.25" width="79.5" height="79.5" rx="17.8" fill="none" stroke="rgba(20,20,19,.1)" stroke-width=".5"/>
+    ${c.body(INK, size < 48)}</svg>`;
+}
+const mark = (c, size) =>
+  `<svg width="${size}" height="${size}" viewBox="${c.crop}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${c.body('currentColor', true)}</svg>`;
+const sourceRing = (color, frac) =>
+  `<svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="12"/>${arc(38, 12, frac, color).replace(/stroke="[^"]*" stroke-opacity/, `stroke="${color}" stroke-opacity`)}</svg>`;
+
+document.getElementById('grid').innerHTML = candidates.map(c => `
+  <article class="card">
+    <div class="card-head"><span class="tag">${c.tag}</span><h2>${c.name}</h2></div>
+    <p class="concept">${c.concept}</p>
+    <div class="icons">
+      ${[128, 64, 32].map(s => `<div>${icon(c, s)}<div class="size">${s}</div></div>`).join('')}
+    </div>
+    <div class="surfaces">
+      <span class="label">悬浮胶囊 · 面板头</span>
+      <span class="capsule">${mark(c, 18)}<b>3.4M</b>${sourceRing('#D97757', .72)}${sourceRing('#8A877F', .38)}${sourceRing('#3F7FE0', .2)}</span>
+      <span class="phead">${mark(c, 26)}<div><strong>Liang</strong><span>数据 2 分钟前</span></div></span>
+    </div>
+    <div class="notes"><span><b>好处</b>　${c.good}</span><span><b>顾虑</b>　${c.risk}</span></div>
+  </article>`).join('');
+</script>

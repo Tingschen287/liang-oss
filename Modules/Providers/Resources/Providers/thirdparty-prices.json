@@ -1,0 +1,26 @@
+{
+  "currency": "USD",
+  "per": 1000000,
+  "_source": "Read 2026-10-28. GLM: docs.z.ai/guides/overview/pricing (cache storage free for now, so cache writes cost the input price). MiniMax-M3: platform.minimax.io pricing-paygo, <=512K tier with the standing 50% off. DeepSeek V4: api-docs.deepseek.com pricing, peak price (01-04 and 06-10 UTC weekdays cover the daytime here; off-peak is half). Kimi K3: Artificial Analysis only, low confidence, cache write unknown so priced as input. Kimi K3.1 Pro: AA and blogs agree on input/output; cache prices unverified. Claude models routed through Claude Code: Anthropic's list price.",
+  "models": [
+    { "id": "glm-5.3", "name": "GLM-5.3", "input": "1.40", "output": "4.40", "cacheWrite": "1.40", "cacheRead": "0.26" },
+    { "id": "glm-5.3-flash", "name": "GLM-5.3 Flash", "input": "0.15", "output": "0.50", "cacheWrite": "0.15", "cacheRead": "0.03" },
+    { "id": "glm-5.2", "name": "GLM-5.2", "input": "1.40", "output": "4.40", "cacheWrite": "1.40", "cacheRead": "0.26" },
+    { "id": "MiniMax-M3", "name": "MiniMax-M3", "input": "0.30", "output": "1.20", "cacheWrite": "0.30", "cacheRead": "0.06" },
+    { "id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "input": "1.32", "output": "3.96", "cacheWrite": "1.32", "cacheRead": "0.044" },
+    { "id": "deepseek-v4-flash", "name": "DeepSeek V4 Flash", "input": "0.30", "output": "1.20", "cacheWrite": "0.30", "cacheRead": "0.006" },
+    { "id": "k3", "name": "Kimi K3", "input": "3", "output": "15", "cacheWrite": "3", "cacheRead": "0.30" },
+    { "id": "k3.1-pro", "name": "Kimi K3.1 Pro", "input": "2", "output": "10", "cacheWrite": "2", "cacheWrite1h": "4", "cacheRead": "0.20" },
+    { "id": "claude-opus-5", "name": "Claude Opus 5", "input": "5", "output": "25", "cacheWrite": "6.25", "cacheWrite1h": "10", "cacheRead": "0.50" }
+  ],
+  "families": [
+    { "contains": "GLM-5.3-Flash", "as": "glm-5.3-flash" },
+    { "contains": "GLM-5.3", "as": "glm-5.3" },
+    { "contains": "GLM-5.2", "as": "glm-5.2" },
+    { "contains": "minimax-m3", "as": "MiniMax-M3" },
+    { "contains": "k3.1-pro", "as": "k3.1-pro" },
+    { "contains": "k3", "as": "k3" }
+  ],
+  "free": [],
+  "otherwise": { "input": "1.40", "output": "4.40", "cacheWrite": "1.40", "cacheRead": "0.26" }
+}

@@ -1,0 +1,23 @@
+{
+  "currency": "USD",
+  "per": 1000000,
+  "_source": "AA model page: https://artificialanalysis.ai/models/gemini-3-8-flash (Gemini 3.8 Flash High, Google API), read 2026-10-31. Input/output as stated on the page; cacheRead inferred from the page 90% cache discount, not stated. The agy transcript has no model name, so every agy record is priced by otherwise and is marked as an estimate.",
+  "models": [
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "input": "0.75",
+      "output": "3.75",
+      "cacheWrite": "0.75",
+      "cacheRead": "0.075"
+    }
+  ],
+  "families": [],
+  "free": [],
+  "otherwise": {
+    "input": "0.75",
+    "output": "3.75",
+    "cacheWrite": "0.75",
+    "cacheRead": "0.075"
+  }
+}

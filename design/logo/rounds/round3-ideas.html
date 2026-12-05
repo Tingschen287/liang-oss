@@ -1,0 +1,281 @@
+<title>量字标 第三轮</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&text=%E9%87%8F%E5%AD%97%E6%A0%87%E7%AC%AC%E4%B8%89%E8%BD%AE%E5%BA%95%E7%89%88%E6%BB%A1%E5%A4%A9%E5%9C%86%E5%9C%B0%E6%96%B9%E4%B8%80%E7%BA%BF%E6%80%8E%E4%B9%88%E9%80%89&display=swap">
+<style>
+/* Layout: the merged base first, then one wide sheet per idea grown from it (morph strip, icon sizes, real surfaces), with the fill idea shown live in the menu bar, then the choice. Colors are Liang's Theme.swift tokens. */
+:root {
+  --bg: #FAF9F5; --panel: #F4F2EC; --border: #E3DFD6; --text: #141413; --muted: #6B6A64;
+  --accent: #C96A4A; --capsule: #EFECE5; --menubar: #E9E6E0; --menubar-fg: #141413;
+  --good: #557A5C; --warn: #A2661F; --bad: #B44434;
+  --serif: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --capsule: #2B2926; --menubar: #2E2C2A; --menubar-fg: #F0EEE9;
+  --good: #7FAE86; --warn: #D39A52; --bad: #E07A6B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1D1C1A; --panel: #262422; --border: #3A3733; --text: #F0EEE9; --muted: #A3A097;
+  --capsule: #2B2926; --menubar: #2E2C2A; --menubar-fg: #F0EEE9;
+  --good: #7FAE86; --warn: #D39A52; --bad: #E07A6B; color-scheme: dark }
+
+body { background: var(--bg); color: var(--text); font: 14px/1.65 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font: 700 30px/1.25 var(--serif); margin: 0; text-wrap: balance; }
+h2 { font: 700 21px/1.3 var(--serif); margin: 0; text-wrap: balance; }
+h3 { font: 600 13px/1.3 var(--sans); margin: 0; color: var(--muted); letter-spacing: .04em; }
+p { margin: 0; }
+header { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+.lede { color: var(--muted); }
+
+.sheet { border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.sheet.base { background: var(--panel); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+@media (max-width: 720px) { .head { grid-template-columns: 1fr; } }
+.who { font: 600 12px/1 var(--sans); letter-spacing: .1em; color: var(--accent); }
+.principle { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 13.5px; }
+.principle b { color: var(--text); font-weight: 600; }
+
+.strip { display: flex; align-items: flex-start; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.frame { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1 0 112px; min-width: 112px; }
+.frame .tile { width: 104px; height: 104px; border-radius: 12px; background: var(--panel); display: grid; place-items: center; color: var(--text); }
+.sheet.base .frame .tile { background: var(--bg); }
+.frame .cap { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.4; max-width: 128px; }
+.frame .cap b { display: block; color: var(--text); font-weight: 600; }
+.arrow { color: var(--muted); padding-top: 44px; flex: none; }
+
+.row { display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; }
+.icons { display: flex; align-items: flex-end; gap: 18px; background: var(--panel); border-radius: 12px; padding: 18px 20px; }
+.sheet.base .icons { background: var(--bg); }
+.icons svg { filter: drop-shadow(0 3px 6px rgba(20,20,19,.18)); }
+.size { font: 11px/1 var(--sans); color: var(--muted); text-align: center; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.surfaces { display: flex; flex-direction: column; gap: 10px; justify-content: center; min-width: 0; }
+.menubar { display: inline-flex; align-items: center; gap: 6px; background: var(--menubar); color: var(--menubar-fg);
+  border-radius: 6px; padding: 3px 10px; font: 500 13px/18px var(--sans); font-variant-numeric: tabular-nums; width: fit-content; }
+.capsule { display: inline-flex; align-items: center; gap: 10px; background: var(--capsule); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px; width: fit-content; }
+.capsule b { font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.phead { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border: 1px solid var(--border);
+  border-radius: 10px; width: fit-content; background: var(--bg); }
+.phead div { display: flex; flex-direction: column; gap: 2px; }
+.phead strong { font: 600 12px/1.2 var(--sans); }
+.phead span { font: 11px/1.2 var(--sans); color: var(--muted); }
+.trade { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.trade b { color: var(--text); font-weight: 600; }
+
+.live { display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--border); padding-top: 16px; }
+.levels { display: flex; gap: 12px; flex-wrap: wrap; }
+.levels figure { margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--muted); }
+
+.choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.box { border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.box.lean { background: var(--panel); }
+ol, ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+li::marker { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>量字标 第三轮</h1>
+    <p class="lede">第二轮的两条都还停在“用不同的笔把字重写一遍”。好的字标除了简化，还要有一个只属于它的想法。这一轮先把苹果和 Claude 合成一个底版，再从底版各长出一个想法：每个想法都要和“量”这个字的意思有关。</p>
+  </header>
+
+  <section class="sheet base" id="base"></section>
+  <div id="ideas" style="display:flex;flex-direction:column;gap:28px"></div>
+
+  <section class="choose">
+    <div class="box lean">
+      <h2>我的倾向：满</h2>
+      <ul>
+        <li>只有它让 Logo 本身就是功能：菜单栏里那个额度圆环可以换成一个会涨的“量”，名字和数据合成一个图标。</li>
+        <li>字形完全不改，只加一条水位线，所以它和“天圆地方”“一线”都能叠加。</li>
+        <li>App 图标停在七成，是一个静止的“满”；菜单栏和胶囊里它是活的。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>接下来</h2>
+      <ol>
+        <li>选一个想法，或者叠两个（比如“天圆地方”加“满”）。</li>
+        <li>定颜色：陶土渐变底配白字，还是象牙底配陶土字。</li>
+        <li>定下后我出 1024 大图精修：调笔画粗细的视觉补偿、圆角，再做 16 像素的专用简化版。</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<script>
+const SONG = "'Songti SC','Noto Serif SC','STSong',serif";
+const TONE = { good: '#5E8F67', warn: '#C08A3E', bad: '#C4523F' }; // Theme.tone, mid-tones that read on both menu bars
+let uid = 0;
+const next = p => p + (++uid);
+
+// The shared skeleton on a 100 grid: 日 box, 一, 里 box with its stem, 土's two strokes.
+const SUN = { x1: 34.8, x2: 65.2, y1: 13.8, y2: 33.2, mid: 23.5 };
+const ONE = { x1: 20, x2: 80, y: 42.8 };
+const LI = { x1: 32.8, x2: 67.2, y1: 52.4, y2: 71.8, mid: 62.1 };
+const TU = { x1: 37, x2: 63, y: 81.5 };
+const BASE = { x1: 22, x2: 78, y: 91.2 };
+const TOP = 9, BOTTOM = 95; // the glyph's ink, before fitting
+const fit = s => `translate(50 50) scale(${s}) translate(-50 -52.5)`;
+const fitted = (s, y) => 50 + s * (y - 52.5);
+
+/**
+ * The merged pen: Apple's weight and gaps, Claude's handwriting — the 横折 apart from the left stroke and
+ * running past the floor, 日's middle stroke stopping short of the right, the long strokes rising to the right.
+ * `sun: 'circle'` draws 日 as its oldest form, a ring with a dot; `bleed` runs 一 off both edges.
+ */
+function pen(o) {
+  const c = o.color, w = o.w ?? 6;
+  const line = d => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const boxed = (b, open) => line(`M${b.x1} ${b.y1 + .4} L${b.x1 + .3} ${b.y2}`)
+    + line(`M${b.x1} ${b.y1} L${b.x2} ${b.y1 - .5} L${b.x2 - .3} ${b.y2 + 1.4}`)
+    + line(`M${b.x1} ${b.mid} L${open ? b.x2 - 5.5 : b.x2} ${b.mid - .3}`)
+    + line(`M${b.x1} ${b.y2} L${b.x2} ${b.y2 - .3}`);
+  let out = '';
+  if (o.sun === 'circle') {
+    out += `<circle cx="50" cy="${SUN.mid}" r="10.6" fill="none" stroke="${c}" stroke-width="${w}"/><circle cx="50" cy="${SUN.mid}" r="3.3" fill="${c}"/>`;
+  } else {
+    out += boxed(SUN, true);
+  }
+  const x1 = o.bleed ? -30 : ONE.x1, x2 = o.bleed ? 130 : ONE.x2;
+  out += line(`M${x1} ${ONE.y + 1.4} Q50 ${ONE.y - 1.3} ${x2} ${ONE.y - 1.6}`);
+  out += boxed(LI, false);
+  out += line(`M50 ${LI.y1} L50.3 ${BASE.y}`);
+  out += line(`M${TU.x1 + 1} ${TU.y + .3} Q50 ${TU.y - .7} ${TU.x2 - 1} ${TU.y - .3}`);
+  out += line(`M${BASE.x1} ${BASE.y + .5} Q50 ${BASE.y - 1.5} ${BASE.x2} ${BASE.y - .7}`);
+  return `<g transform="${fit(o.scale ?? .78)}">${out}</g>`;
+}
+
+/** The glyph filled to `level` (0…1): faint above the waterline, solid below it. */
+function filled(o, level, fillColor) {
+  const s = o.scale ?? .78, id = next('lvl');
+  const y = fitted(s, BOTTOM) - level * (fitted(s, BOTTOM) - fitted(s, TOP));
+  return `<clipPath id="${id}"><rect x="0" y="${y.toFixed(2)}" width="100" height="100"/></clipPath>
+    <g opacity="${o.faint ?? .32}">${pen(o)}</g>
+    <g clip-path="url(#${id})">${pen({ ...o, color: fillColor ?? o.color })}</g>`;
+}
+
+const SQUIRCLE = 'M10 28 C10 14 14 10 28 10 H72 C86 10 90 14 90 28 V72 C90 86 86 90 72 90 H28 C14 90 10 86 10 72 Z';
+function plate(kind, inner) {
+  const g = next('g'), h = next('h'), clip = next('c');
+  const grad = kind === 'clay'
+    ? `<stop offset="0" stop-color="#E9956F"/><stop offset="1" stop-color="#C2553A"/>`
+    : `<stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#EEE8DB"/>`;
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">${grad}</linearGradient>
+      <linearGradient id="${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${kind === 'clay' ? .22 : .5}"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <clipPath id="${clip}"><path d="${SQUIRCLE}"/></clipPath></defs>
+    <path d="${SQUIRCLE}" fill="url(#${g})"/><path d="${SQUIRCLE}" fill="url(#${h})"/>
+    <g clip-path="url(#${clip})">${inner}</g>
+    <path d="${SQUIRCLE}" fill="none" stroke="rgba(20,20,19,.1)" stroke-width=".5"/>`;
+}
+
+const songti = () => `<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="${SONG}" font-size="66" fill="currentColor">量</text>`;
+const svg = (body, size, label) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const ring = (color, frac) => {
+  const c = 2 * Math.PI * 38;
+  return `<svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="12"/><circle cx="50" cy="50" r="38" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * frac} ${c}" transform="rotate(-90 50 50)"/></svg>`;
+};
+
+function frames(list) {
+  return `<div class="strip">${list.map((f, i) => `${i ? '<span class="arrow">→</span>' : ''}
+    <div class="frame"><div class="tile">${svg(f.body, 96)}</div><div class="cap"><b>${f.cap}</b>${f.note}</div></div>`).join('')}</div>`;
+}
+function showcase(icon, mark, ringNext = true) {
+  return `<div class="row">
+    <div class="icons">${[128, 64, 32].map(z => `<div>${svg(icon(), z, `图标 ${z} 像素`)}<div class="size">${z}</div></div>`).join('')}</div>
+    <div class="surfaces">
+      <span class="menubar">${svg(mark(), 16)}3.4M${ringNext ? ring('currentColor', .6) : ''}</span>
+      <span class="capsule">${svg(mark(), 18)}<b>3.4M</b>${ring('#D97757', .72)}${ring('#8A877F', .38)}${ring('#3F7FE0', .2)}</span>
+      <span class="phead">${svg(mark(), 26)}<div><strong>Liang</strong><span>数据 2 分钟前</span></div></span>
+    </div></div>`;
+}
+
+// The base: Apple's weight on Claude's handwriting.
+document.getElementById('base').innerHTML = `
+  <div class="head">
+    <div style="display:flex;flex-direction:column;gap:8px"><span class="who">底版</span><h2>苹果的笔宽，Claude 的笔意</h2></div>
+    <div class="principle">
+      <p><b>两条合在一起：</b>笔宽和缝宽用苹果那版（笔 6、缝约 3.7），16 像素也压得住；笔画走法用 Claude 那版，“日”的中横让出右边，横折的竖略微出头，长横向右上微扬。</p>
+      <p>底板用陶土渐变配白字，下面三个想法都从这个底版长出来。</p>
+    </div>
+  </div>
+  ${frames([
+    { cap: '原字', note: '宋体“量”', body: songti() },
+    { cap: '苹果', note: '粗笔、窄缝、实心感', body: pen({ color: 'currentColor', w: 6 }).replace(/stroke-linecap="round"/g, 'stroke-linecap="butt"') },
+    { cap: '加入笔意', note: '中横让右、横折出头、长横上扬', body: pen({ color: 'currentColor', w: 6 }) },
+    { cap: '底版', note: '白字落在陶土渐变上', body: plate('clay', pen({ color: '#FFFFFF', w: 6 })) },
+  ])}
+  ${showcase(() => plate('clay', pen({ color: '#FFFFFF', w: 6 })), () => pen({ color: 'currentColor', w: 6.6, scale: .92 }))}`;
+
+const ideas = [
+  {
+    who: '想法一', name: '满',
+    principle: [
+      '<b>“量”本来就是在量东西，那就让字自己装着量。</b>字形一笔不改，只加一条水位线：线以下是实色，线以上是淡色。',
+      '放进菜单栏，它可以直接代替现在的额度圆环：最紧那个来源用了多少，字就满到多少；过半转黄、过八成转红，和面板里的颜色规则一样。Logo 和数据合成了一个图标。',
+    ],
+    steps: [
+      { cap: '底版', note: '整字一个颜色', body: pen({ color: 'currentColor' }) },
+      { cap: '淡下来', note: '整字退成三成透明', body: `<g opacity=".32">${pen({ color: 'currentColor' })}</g>` },
+      { cap: '注水', note: '水位线以下回到实色', body: filled({ color: 'currentColor' }, .62) },
+      { cap: '成标', note: 'App 图标停在七成', body: plate('clay', filled({ color: '#FFFFFF', faint: .38 }, .7)) },
+    ],
+    icon: () => plate('clay', filled({ color: '#FFFFFF', faint: .38 }, .7)),
+    mark: () => filled({ color: 'currentColor', w: 6.6, scale: .92, faint: .3 }, .62),
+    live: true,
+    good: '名字即功能，菜单栏少一个圆环，信息反而更多；字形完全不变，可以和别的想法叠加。',
+    risk: '淡色部分在 16 像素下要调到够看得见；水位低的时候字只剩一个底，需要在 1024 精修时定好最低可见度。',
+  },
+  {
+    who: '想法二', name: '天圆地方',
+    principle: [
+      '<b>“日”最早的写法是一个圈，中间一点。</b>把“量”顶上的方框还原成这个圈：上面是圆，下面“里”和“土”是方，正好是“天圆地方”。',
+      '这一步给了“量”一个别人没有的轮廓，缩到很小也能凭“上圆下方”认出来，而且圆环和 Liang 界面里到处都是的额度环是同一个形状。',
+    ],
+    steps: [
+      { cap: '底版', note: '顶上是“日”的方框', body: pen({ color: 'currentColor' }) },
+      { cap: '还原古字', note: '甲骨文的“日”：一圈一点', body: `<circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="8" fill="currentColor"/>` },
+      { cap: '换上去', note: '上圆下方', body: pen({ color: 'currentColor', sun: 'circle' }) },
+      { cap: '成标', note: '白字落在陶土渐变上', body: plate('clay', pen({ color: '#FFFFFF', sun: 'circle' })) },
+    ],
+    icon: () => plate('clay', pen({ color: '#FFFFFF', sun: 'circle' })),
+    mark: () => pen({ color: 'currentColor', w: 6.6, scale: .92, sun: 'circle' }),
+    good: '轮廓最独特，有文化来历，小尺寸也认得出；圆和界面里的环呼应。',
+    risk: '离现代汉字远了一步，第一眼可能先看成一个符号，再认出是“量”。',
+  },
+  {
+    who: '想法三', name: '一线',
+    principle: [
+      '<b>“一”是全字最长的一横，也是量尺上的那根刻线。</b>让它冲出图标的边，把整块底板横着切开，上面是“日”，下面是“里”和“土”。',
+      '这是现在很流行的“出血”做法：字不再规矩地待在框里，图标看起来更大、更有张力，一排图标里一眼能找到。',
+    ],
+    steps: [
+      { cap: '底版', note: '“一”在框里', body: pen({ color: 'currentColor' }) },
+      { cap: '拉长', note: '“一”伸出两边', body: pen({ color: 'currentColor', bleed: true }) },
+      { cap: '放大', note: '整字放大，压满底板', body: pen({ color: 'currentColor', bleed: true, scale: .86 }) },
+      { cap: '成标', note: '“一”切开底板', body: plate('clay', pen({ color: '#FFFFFF', bleed: true, scale: .86 })) },
+    ],
+    icon: () => plate('clay', pen({ color: '#FFFFFF', bleed: true, scale: .86 })),
+    mark: () => pen({ color: 'currentColor', w: 6.6, scale: .92 }),
+    good: '最有张力，在启动台一排图标里最醒目；“一”就是量尺上的刻线，有一个说得出的意思。',
+    risk: '出血只在有底板的 App 图标里成立；菜单栏和胶囊里没有边可冲，小标就退回底版的样子。',
+  },
+];
+
+document.getElementById('ideas').innerHTML = ideas.map(s => `
+  <article class="sheet">
+    <div class="head">
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="who">${s.who}</span><h2>${s.name}</h2></div>
+      <div class="principle">${s.principle.map(p => `<p>${p}</p>`).join('')}</div>
+    </div>
+    <div><h3 style="margin-bottom:12px">从底版长出来</h3>${frames(s.steps)}</div>
+    ${showcase(s.icon, s.mark, !s.live)}
+    ${s.live ? `<div class="live"><h3>菜单栏里活的样子：代替现在的额度圆环</h3><div class="levels">${[
+      [.2, 'good', '20% · 1.2M'], [.48, 'good', '48% · 3.4M'], [.72, 'warn', '72% · 5.9M'], [.93, 'bad', '93% · 8.1M'],
+    ].map(([lv, tone, text]) => `<figure><span class="menubar">${svg(filled({ color: 'currentColor', w: 6.6, scale: .92, faint: .3 }, lv, TONE[tone]), 16)}${text.split(' · ')[1]}</span>最紧的额度 ${text.split(' · ')[0]}</figure>`).join('')}</div></div>` : ''}
+    <div class="trade"><span><b>好处</b>　${s.good}</span><span><b>顾虑</b>　${s.risk}</span></div>
+  </article>`).join('');
+</script>
