@@ -266,6 +266,62 @@ struct LastSuccessfulSnapshotsTests {
         #expect(reread.staleness?.reason == .restored)
         #expect(reread.snapshot?.quotas.first?.percentRemaining == 91)
     }
+
+    // MARK: A renamed source keeps its figures
+
+    private func otherSnapshot(at date: Date, left: Double) -> UsageSnapshot {
+        UsageSnapshot(providerId: "kimi-other", quotas: [
+            UsageQuota(percentRemaining: left, quotaType: .weekly, providerId: "kimi-other",
+                       resetsAt: date.addingTimeInterval(3600)),
+        ], capturedAt: date)
+    }
+
+    /// A keep file as the build that still called the source "kimi-company"
+    /// wrote it: the old id in the key and inside the figures.
+    private func writeLegacyFile(at url: URL, left: Double, date: Date, owner: String) throws {
+        _ = LastSuccessfulSnapshots(url: url).merging(
+            QuotaRow(id: "kimi-other", snapshot: otherSnapshot(at: date, left: left)), ownership: owner)
+        let text = try String(contentsOf: url, encoding: .utf8)
+        try text.replacingOccurrences(of: "kimi-other", with: "kimi-company").write(to: url, atomically: true, encoding: .utf8)
+    }
+
+    @Test func aRenamedSourceKeepsItsOldFiguresAndIdsAreMovedToTheNewId() throws {
+        let url = url()
+        try writeLegacyFile(at: url, left: 42, date: Date(), owner: "synthetic-owner")
+        #expect(try String(contentsOf: url, encoding: .utf8).contains("kimi-company@"))
+
+        let store = LastSuccessfulSnapshots(url: url)
+        let restored = store.restoring([QuotaRow(id: "kimi-other")], ownerships: ["kimi-other": ["synthetic-owner"]])[0]
+        #expect(restored.snapshot?.quotas.first?.percentRemaining == 42)
+        #expect(restored.snapshot?.providerId == "kimi-other")
+        #expect(restored.snapshot?.quotas.first?.providerId == "kimi-other")
+        // Another key's figures are still not lent to this one.
+        let stranger = store.restoring([QuotaRow(id: "kimi-other")], ownerships: ["kimi-other": ["someone-else"]])[0]
+        #expect(stranger.snapshot == nil)
+        // The file itself is rewritten: the old id is gone, the new one in place.
+        let text = try String(contentsOf: url, encoding: .utf8)
+        #expect(!text.contains("kimi-company"))
+        #expect(text.contains("kimi-other@"))
+    }
+
+    @Test func whenBothIdsHaveAKeepTheNewerFiguresWin() throws {
+        let url = url()
+        let old = Date().addingTimeInterval(-3600)
+        try writeLegacyFile(at: url, left: 10, date: old, owner: "synthetic-owner")
+        // Written by a build that already uses the new id, then the old file is merged in by hand.
+        let legacy = try String(contentsOf: url, encoding: .utf8)
+        let fresh = self.url()
+        _ = LastSuccessfulSnapshots(url: fresh).merging(
+            QuotaRow(id: "kimi-other", snapshot: otherSnapshot(at: Date(), left: 77)), ownership: "synthetic-owner")
+        let newer = try JSONSerialization.jsonObject(with: Data(contentsOf: fresh)) as! [String: Any]
+        var merged = try JSONSerialization.jsonObject(with: Data(legacy.utf8)) as! [String: Any]
+        for (key, value) in newer { merged[key] = value }
+        try JSONSerialization.data(withJSONObject: merged).write(to: url)
+
+        let restored = LastSuccessfulSnapshots(url: url)
+            .restoring([QuotaRow(id: "kimi-other")], ownerships: ["kimi-other": ["synthetic-owner"]])[0]
+        #expect(restored.snapshot?.quotas.first?.percentRemaining == 77)
+    }
 }
 
 private extension QuotaRow {

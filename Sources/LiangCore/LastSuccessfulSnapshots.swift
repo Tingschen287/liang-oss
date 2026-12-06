@@ -29,8 +29,41 @@ public final class LastSuccessfulSnapshots {
         let stored = url.flatMap { try? Data(contentsOf: $0) }.flatMap {
             try? JSONDecoder().decode([String: StoredSnapshot].self, from: $0)
         }
-        saved = stored ?? [:]
+        let (current, renamed) = Self.migrated(stored ?? [:])
+        saved = current
         tightenPermissions()
+        if renamed { persist() }
+    }
+
+    /// Sources whose id changed after keeps were already being written under
+    /// the old one: old id → current id. A keep is found by its id, so without
+    /// this a renamed source would lose its last figures on the first launch
+    /// after the rename.
+    static let renamedSources = ["kimi-company": "kimi-other"]
+
+    /// The keep file with every renamed source's keys, and the ids inside the
+    /// figures, moved to the current id. A key is `id` or `id@fingerprint`;
+    /// the fingerprint does not depend on the id, so it carries over as is.
+    /// When both an old and a new key exist, the newer figures win.
+    private static func migrated(_ stored: [String: StoredSnapshot]) -> (keeps: [String: StoredSnapshot], changed: Bool) {
+        var result: [String: StoredSnapshot] = [:]
+        var changed = false
+        for (key, keep) in stored {
+            let id = key.split(separator: "@", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? key
+            guard let current = renamedSources[id] else {
+                result[key] = result[key].map { $0.capturedAt >= keep.capturedAt ? $0 : keep } ?? keep
+                continue
+            }
+            changed = true
+            var moved = keep
+            moved.providerId = current
+            for index in moved.quotas.indices { moved.quotas[index].providerId = current }
+            moved.costUsage?.providerId = current
+            let newKey = current + String(key.dropFirst(id.count))
+            if let existing = result[newKey], existing.capturedAt >= moved.capturedAt { continue }
+            result[newKey] = moved
+        }
+        return (result, changed)
     }
 
     /// The snapshots hold quotas alone; still, the folder and the file are the
