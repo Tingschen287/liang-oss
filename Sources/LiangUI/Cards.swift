@@ -439,7 +439,7 @@ private struct OtherCard: View {
     }
 }
 
-/// One Other-group plan in the card.
+/// One plan in the Other card.
 private struct PlanSection: View {
     let row: QuotaRow
 
@@ -784,7 +784,7 @@ public enum QuotaText {
         return lines.joined(separator: "\n")
     }
 
-    /// The Other-group ring's line the same way: each plan's tightest share, or the money it holds.
+    /// The Other ring's line the same way: each plan's tightest share, or the money it holds.
     @MainActor
     public static func otherHoverText(_ model: any QuotaDataSource) -> String {
         let plans = model.otherRows.map { row -> String in

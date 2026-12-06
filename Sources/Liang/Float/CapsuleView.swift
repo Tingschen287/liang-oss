@@ -66,7 +66,7 @@ struct DetailView: View {
     let model: AppModel
     @Bindable var state: FloatState
     let controller: FloatController
-    /// The screen's height cap, for the Other-group card and the VPS card.
+    /// The screen's height cap, for the Other card and the VPS card.
     var maxCardHeight: CGFloat? = nil
     var vps: VPSRingSource = .automatic
 

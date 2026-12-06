@@ -101,7 +101,7 @@ struct QuotaRowTests {
     @Test func summaryWaterLevelStalenessCountsTheRowThatDecidesIt() {
         let model = SyntheticQuotaModel()
         var rows = model.rows
-        // A Other-group plan becomes the tightest quota of all and then goes
+        // A plan in the Other group becomes the tightest quota of all and then goes
         // stale — with every other row fresh, the summary water level is
         // old and says so.
         let index = rows.firstIndex { $0.id == "deepseek" }!

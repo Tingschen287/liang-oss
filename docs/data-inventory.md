@@ -8,7 +8,7 @@
 
 - **Antigravity 用量**：agy 的 `transcript.jsonl` 现在按 `$.model` 分模型。日志缺 `model` 或写成 `null` 时照常计 tokens，归入「未标明的模型」。定义变了，agy 的读取键和日账本指纹随之更新；旧读键里源文件已不在盘的用量按文件回退保留。agy 不复用日账本里已结算的旧日期，同路径文件恢复后按库重算；其他来源的日账本、读取键和编码不变。不清库、不改 SQLite schema。
 - **Kimi 用量**：只读 `${KIMI_CODE_HOME:-~/.kimi-code}/sessions/**/wire.jsonl` 的 `usage.record`，按日志原模型名显示在 Kimi 卡片和看板。OpenCode 自己的会话用量继续读本地 `opencode.db`。
-- **「其他」组 Kimi Coding Plan**：「其他」分组里的「其他」分组卡片单独读取 `/coding/v1/usages`。只用钥匙串服务 `Liang Coding Plan` 下手动录入的 `kimi` 条目，批量导入脚本跳过 `kimi`。显示实际返回的 5 小时、本周、本月额度的剩余百分比和重置时间，随「其他」分组每 3 分钟刷新并遵守 429 退避。
+- **「其他」组 Kimi Coding Plan**：「其他」分组卡片单独读取 `/coding/v1/usages`。只用钥匙串服务 `Liang Coding Plan` 下手动录入的 `kimi` 条目，批量导入脚本跳过 `kimi`。显示实际返回的 5 小时、本周、本月额度的剩余百分比和重置时间，随「其他」分组每 3 分钟刷新并遵守 429 退避。
 
 ## 0. 通用约定
 

@@ -45,7 +45,7 @@ public struct QuotaStaleness: Sendable, Equatable {
     }
 }
 
-/// One source — Claude, Codex, a Other-group plan — as the views show it.
+/// One source — Claude, Codex, a plan in the Other group — as the views show it.
 public struct QuotaRow: Identifiable, Sendable {
     public let id: String
     public var snapshot: UsageSnapshot?
